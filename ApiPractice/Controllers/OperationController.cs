@@ -5,11 +5,21 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Xml.Linq;
 
 namespace ApiPractice.Controllers
+
 {
+
     [Route("api/[controller]")]
     [ApiController]
     public class OperationController : ControllerBase
     {
+        private IPeopleServices _peopleServices;
+
+        public OperationController()
+        {
+            _peopleServices = new PeopleServices();
+        }
+
+
         [HttpGet("All")]
         public List<People> GetPeople() => DataBaseSimulation.People;
 
@@ -32,6 +42,18 @@ namespace ApiPractice.Controllers
         //Buscar por coincidencia
         [HttpGet("search/{search}")]
         public List<People> Get(string search) => DataBaseSimulation.People.Where(p => p.Name.ToUpper().Contains(search.ToUpper())).ToList();
+
+        [HttpPost]
+        public IActionResult Add(People person) {
+        
+            if (_peopleServices.Validator(person))
+            {
+                return BadRequest();
+            }
+            return NoContent();
+        }
+        
+        
     }
 
     
@@ -79,7 +101,7 @@ namespace ApiPractice.Controllers
 
     public class People ()
         {
-           public int Id { get; set; }
+            public int Id { get; set; }
             public string Name { get; set; }
             public string Surname { get; set; }
             public int Age { get; set; }
