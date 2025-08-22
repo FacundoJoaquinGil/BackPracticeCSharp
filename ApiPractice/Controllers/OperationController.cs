@@ -13,10 +13,9 @@ namespace ApiPractice.Controllers
     public class OperationController : ControllerBase
     {
         private IPeopleServices _peopleServices;
-
-        public OperationController()
+        public OperationController(IPeopleServices peopleServices)
         {
-            _peopleServices = new PeopleServices();
+            _peopleServices = peopleServices;
         }
 
 
@@ -46,7 +45,7 @@ namespace ApiPractice.Controllers
         [HttpPost]
         public IActionResult Add(People person) {
         
-            if (_peopleServices.Validator(person))
+            if (!_peopleServices.Validator(person))
             {
                 return BadRequest();
             }
